@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>AURORA FASHION WEEK</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f9ff;
+      color: #0a1a2f;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0, 160, 255, 0.2);
+      padding: 0.8rem 0;
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #0b2b44, #0088ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1c3b5e;
+      transition: 0.2s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #0088ff;
+    }
+    @media (max-width: 700px) {
+      .nav-container { flex-direction: column; }
+      .nav-links { gap: 1.2rem; }
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(135deg, #eef5ff 0%, #ffffff 100%);
+      padding: 3rem 0 5rem 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 160, 255, 0.2);
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: rgba(0, 160, 255, 0.12);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.25rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #0077cc;
+      margin-bottom: 2rem;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(0, 160, 255, 0.3);
+    }
+
+    h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #0b2b44, #0088ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #1c3b5e;
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #2c4e70;
+      max-width: 600px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border-radius: 48px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary {
+      background: #0088ff;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,136,255,0.25);
+    }
+
+    .btn-primary:hover {
+      background: #006fcc;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #0088ff;
+      color: #0088ff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0,136,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #0a2a44;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #2c5a7a;
+      margin-bottom: 2rem;
+    }
+
+    /* features grid */
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      flex: 1;
+      min-width: 240px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,136,255,0.15);
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .feature-emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #0088ff;
+    }
+
+    /* lineup grid -> designers grid (fashion) */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .artist-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .artist-card:hover {
+      transform: translateY(-5px);
+      border-color: #0088ff;
+      box-shadow: 0 20px 30px rgba(0,136,255,0.1);
+    }
+
+    .artist-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 18px rgba(0,136,255,0.15);
+      border: 2px solid #ffffff;
+      background: #eef2ff;
+    }
+
+    .artist-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    .artist-genre {
+      color: #0088ff;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .artist-song {
+      font-size: 0.9rem;
+      color: #5b7f9e;
+    }
+
+    /* tiket */
+    .ticket-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .ticket-card {
+      background: white;
+      border-radius: 36px;
+      padding: 2rem 1.8rem;
+      flex: 1;
+      min-width: 260px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+      border: 1px solid #d9eaff;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .ticket-card.bestseller {
+      border-top: 6px solid #0088ff;
+      position: relative;
+    }
+
+    .badge-seller {
+      background: #0088ff;
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 1rem 0;
+      color: #0a2a44;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 1.5rem 0;
+      text-align: left;
+      padding-left: 0.5rem;
+    }
+
+    .feature-list li {
+      margin: 0.6rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-ticket {
+      background: #0088ff;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-ticket:hover {
+      background: #006bbf;
+    }
+
+    /* testimoni */
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .testi-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      max-width: 340px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+
+    .stars {
+      color: #ffb800;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .testi-text {
+      font-style: normal;
+      margin: 1rem 0;
+      line-height: 1.4;
+      color: #1f3b4c;
+    }
+
+    .testi-name {
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .testi-city {
+      font-size: 0.8rem;
+      color: #6c8eaa;
+    }
+
+    footer {
+      background: #e9f2fa;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #cde0ef;
+      color: #2c5a7a;
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 3rem; }
+      .container { padding: 0 20px; }
+      .section-title { font-size: 2rem; }
+      .artist-img { width: 90px; height: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR + BERANDA -->
+<div class="navbar">
+  <div class="nav-container">
+    <div class="logo">👗 AURORA FASHION</div>
+    <div class="nav-links">
+      <a class="nav-link" data-target="beranda">Beranda</a>
+      <a class="nav-link" data-target="tentang">Tentang</a>
+      <a class="nav-link" data-target="lineup">Designers</a>
+      <a class="nav-link" data-target="tiket">Tiket</a>
+      <a class="nav-link" data-target="testimoni">Testimoni</a>
+    </div>
+  </div>
+</div>
+
+<!-- Section Beranda (hero section dengan id="beranda") -->
+<div class="hero" id="beranda">
+  <div class="container">
+    <div class="date-badge">20-22 November 2026 • Jakarta Fashion Hub</div>
+    <h1>AURORA<br>FASHION WEEK</h1>
+    <div class="hero-tagline">The Biggest Fashion Event in Southeast Asia 2026</div>
+    <div class="hero-desc">Gelombang Gaya, Tanpa Batas</div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="btnBeliTiketHero">✨ Beli Tiket Sekarang</button>
+      <button class="btn btn-outline" id="btnLineupHero">👘 Lihat Designers</button>
+    </div>
+  </div>
+</div>
+
+<section id="tentang">
+  <div class="container">
+    <h2 class="section-title">Tentang Kami</h2>
+    <div style="text-align: center; max-width: 800px; margin: 0 auto 2rem auto;">
+      <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Mengapa AURORA FASHION?</h3>
+      <p style="font-size: 1.1rem; color: #2c4e70;">Lebih dari sekadar fashion show—sebuah pengalaman imersif yang memadukan gaya, cahaya, dan energi.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-emoji">👗</div>
+        <h3>Perayaan Gaya Masa Kini</h3>
+        <p style="margin-top: 0.8rem; color: #3a688b;">AURORA Fashion hadir dengan palet putih bersih & soft blue—menciptakan atmosfer segar yang belum pernah ada sebelumnya di Indonesia.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">✨</div>
+        <h3>Pengalaman Imersif</h3>
+        <p style="margin-top: 0.8rem; color: #3a688b;">Kami menggabungkan runway futuristik, video mapping sinematik, dan koleksi desainer terkini untuk menghadirkan pengalaman fashion kelas dunia.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-number">30+</div><div>Desainer Tampil</div></div>
+      <div class="stat-item"><div class="stat-number">4</div><div>Runway Utama</div></div>
+      <div class="stat-item"><div class="stat-number">60K+</div><div>Pengunjung</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="lineup" style="background: #ffffff;">
+  <div class="container">
+    <h2 class="section-title">AURORA DESIGNERS</h2>
+    <div class="section-sub">Lineup 2026 — Menampilkan desainer & brand fashion Indonesia terpopuler yang sedang trending!</div>
+    <div class="lineup-grid" id="lineupGrid">
+      <div class="artist-card" data-artist="Ivan Gunawan">
+        <img class="artist-img" src="https://3b32884b40aaf5a8b9ce-00cc91686ed09017fc886c89b8a54424.ssl.cf2.rackcdn.com/product-blocksquare-3524928-477466-1735598013-0c24ea371bd6de0603707d2d9a273362.735598014_type_blocksquare_nid_3524928_uid_477466_1" alt="Ivan Gunawan">
+        <div class="artist-name">Gaun Pesta</div>
+        <div class="artist-genre">Haute Couture</div>
+        <div class="artist-song">👗 Koleksi "Gemilang"</div>
+      </div>
+      <div class="artist-card" data-artist="Didiet Maulana">
+        <img class="artist-img" src="https://tse4.mm.bing.net/th/id/OIP.dQjW_B6xAdcT94M4xzFkFwHaHa?r=0&pid=ImgDet&w=178&h=178&c=7&dpr=1,5&o=7&rm=3" alt="Didiet Maulana">
+        <div class="artist-name">Dress Mini</div>
+        <div class="artist-genre">Ready-to-Wear</div>
+        <div class="artist-song">🧵 Koleksi "Nusantara"</div>
+      </div>
+      <div class="artist-card" data-artist="Peggy Hartanto">
+        <img class="artist-img" src="https://i.pinimg.com/originals/47/0e/53/470e53c634bcb9b04c41599d08d8b0d6.jpg" alt="Peggy Hartanto">
+        <div class="artist-name">Blouse</div>
+        <div class="artist-genre">Evening Wear</div>
+        <div class="artist-song">💎 Koleksi "Starlight"</div>
+      </div>
+      <div class="artist-card" data-artist="Rinaldy Yunardi">
+        <img class="artist-img" src="https://i.pinimg.com/736x/f8/2e/57/f82e57bf5418406a6cf6ee934679c9f6.jpg" alt="Rinaldy Yunardi">
+        <div class="artist-name">Ladies Blouse Floral</div>
+        <div class="artist-genre">Accessories</div>
+        <div class="artist-song">👑 Koleksi "Mahkota Cahaya"</div>
+      </div>
+      <div class="artist-card" data-artist="Ali Charisma">
+        <img class="artist-img" src="https://down-id.img.susercontent.com/file/08ada1b8107641360bf003bcb2f0b702" alt="Ali Charisma">
+        <div class="artist-name">Jas Elegan</div>
+        <div class="artist-genre">Bridal</div>
+        <div class="artist-song">💍 Koleksi "Ethereal"</div>
+      </div>
+      <div class="artist-card" data-artist="Biyan">
+        <img class="artist-img" src="https://down-id.img.susercontent.com/file/id-11134207-7quky-lhw99ivjce7kdf" alt="Biyan">
+        <div class="artist-name">Jacket</div>
+        <div class="artist-genre">Luxury</div>
+        <div class="artist-song">🌸 Koleksi "Spring Blossom"</div>
+      </div>
+      <div class="artist-card" data-artist="Sebastian Gunawan">
+        <img class="artist-img" src="https://i.pinimg.com/736x/8b/57/ac/8b57ac6db73ac378846aeb9e38a51b03.jpg" alt="Sebastian Gunawan">
+        <div class="artist-name">Barrel Jeans</div>
+        <div class="artist-genre">Couture</div>
+        <div class="artist-song">✨ Koleksi "Cosmic"</div>
+      </div>
+      <div class="artist-card" data-artist="Jenny Zhang">
+        <img class="artist-img" src="https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6d4a3b00a6fc44c299a1946db7a0fd2b~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393" alt="Jenny Zhang">
+        <div class="artist-name">Aksesoris</div>
+        <div class="artist-genre">Modern Batik</div>
+        <div class="artist-song">🦋 Koleksi "Wing of Java"</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 1rem; font-weight: 500;">dan 22+ desainer & brand fashion trending lainnya!</div>
+  </div>
+</section>
+
+<section id="tiket" style="background: #f5faff;">
+  <div class="container">
+    <h2 class="section-title">🎟️ Pilih Tiket Fashion Week</h2>
+    <div style="text-align: center; margin-bottom: 2rem;">Harga early bird terbatas! Amankan posisimu sekarang.</div>
+    <div class="ticket-grid">
+      <div class="ticket-card">
+        <h3>Early Breeze</h3>
+        <div class="price">Rp650K/hari</div>
+        <ul class="feature-list">
+          <li>✅ Akses 1 Hari Festival</li>
+          <li>✅ Welcome Drink</li>
+          <li>✅ Area General Admission</li>
+          <li>✅ Backstage Pass</li>
+          <li>✅ Merchandise Eksklusif</li>
+        </ul>
+        <button class="btn-ticket ticket-buy" data-ticket="Early Breeze">Pilih Tiket</button>
+      </div>
+      <div class="ticket-card bestseller">
+        <div class="badge-seller">Best Seller</div>
+        <h3>Cerulean VIP</h3>
+        <div class="price">Rp1.350K/3 hari</div>
+        <ul class="feature-list">
+          <li>✅ Akses 3 Hari Penuh</li>
+          <li>✅ VIP Lounge Eksklusif</li>
+          <li>✅ Merchandise Limited</li>
+          <li>✅ Prioritas Parkir</li>
+          <li>✅ Meet & Greet Desainer</li>
+        </ul>
+        <button class="btn-ticket ticket-buy" data-ticket="Cerulean VIP">Pilih Tiket</button>
+      </div>
+      <div class="ticket-card">
+        <h3>Starlight</h3>
+        <div class="price">Rp2.200K/all access</div>
+        <ul class="feature-list">
+          <li>✅ All Access + Camping</li>
+          <li>✅ Meet & Greet Desainer</li>
+          <li>✅ Limited Edition Kit</li>
+          <li>✅ Akses Backstage</li>
+          <li>✅ Foto Bareng Model</li>
+        </ul>
+        <button class="btn-ticket ticket-buy" data-ticket="Starlight">Pilih Tiket</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimoni">
+  <div class="container">
+    <h2 class="section-title">Testimoni</h2>
+    <div class="section-sub">Kata Mereka — Pengalaman tak terlupakan dari para pengunjung AURORA FASHION tahun lalu.</div>
+    <div class="testimonial-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Atmosfernya luar biasa! Runway soft blue bikin betah seharian. Koleksi desainer juara, visualnya sinematik banget. Pasti balik tahun depan!"</div>
+        <div class="testi-name">Wille Salim</div>
+        <div class="testi-city">Jakarta</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Lineup desainer keren banget, tempat bersih, dan efek visualnya juara. AURORA FASHION benar-benar tahu cara memanjakan mata & gaya penonton."</div>
+        <div class="testi-name">Ayu ting-ting</div>
+        <div class="testi-city">Bandung</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★☆</div>
+        <div class="testi-text">"Suasananya energik tapi tetap nyaman. Desain festival sangat Instagramable! Makanan dan minuman juga variatif. Recommended banget!"</div>
+        <div class="testi-name">Soimah</div>
+        <div class="testi-city">Surabaya</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AURORA FASHION WEEK — Gelombang Gaya, Tanpa Batas</p>
+  <p style="margin-top: 0.5rem; font-size: 0.8rem;">Jakarta Fashion Hub • 20-22 November 2026</p>
+</footer>
+
+<script>
+  function showMessage(msg) {
+    alert(msg);
+  }
+
+  // Tombol tiket (hero + semua tombol beli tiket)
+  const buyButtons = document.querySelectorAll('#btnBeliTiketHero, .btn-ticket');
+  buyButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (btn.id === 'btnBeliTiketHero') {
+        showMessage('🎫 Halaman pemesanan tiket NEONWAVE FASHION WEEK 2026.\nSegera pilih paket favoritmu! 👗');
+      } else if (btn.classList.contains('btn-ticket')) {
+        const tiketType = btn.getAttribute('data-ticket') || 'tiket fashion week';
+        showMessage(`✨ Kamu memilih tiket ${tiketType}!\nTerima kasih telah menjadi bagian dari NEONWAVE FASHION. Gelombang gaya menanti! ✨`);
+      }
+    });
+  });
+
+  // Tombol Lihat Designers Hero
+  const lineupHeroBtn = document.getElementById('btnLineupHero');
+  if (lineupHeroBtn) {
+    lineupHeroBtn.addEventListener('click', () => {
+      showMessage('👘 LINEUP DESIGNERS NEONWAVE FASHION 2026:\nIvan Gunawan, Didiet Maulana, Peggy Hartanto, Rinaldy Yunardi, Ali Charisma, Biyan, Sebastian Gunawan, Jenny Zhang, dan 22+ desainer trending lainnya! 🌊');
+      document.getElementById('lineup')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // Kartu desainer (lineup)
+  const artistCards = document.querySelectorAll('.artist-card');
+  artistCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const artistName = card.getAttribute('data-artist') || card.querySelector('.artist-name')?.innerText || 'Desainer';
+      const genreElem = card.querySelector('.artist-genre');
+      const collectionElem = card.querySelector('.artist-song');
+      const genre = genreElem ? genreElem.innerText : '';
+      const collection = collectionElem ? collectionElem.innerText : '';
+      showMessage(`👗 ${artistName}\n${genre}\nKoleksi unggulan: ${collection}\nJangan lewatkan karya mereka di NEONWAVE FASHION WEEK 2026! ⚡`);
+    });
+  });
+
+  // Testimoni card interaktif
+  const testimonialCards = document.querySelectorAll('.testi-card');
+  testimonialCards.forEach(t => {
+    t.style.cursor = 'pointer';
+    t.addEventListener('click', () => {
+      const nama = t.querySelector('.testi-name')?.innerText || 'Pengunjung';
+      showMessage(`📣 Terima kasih ${nama} atas review-nya! 😍\nNEONWAVE FASHION selalu mengutamakan pengalaman terbaik untukmu. Sampai jumpa November 2026!`);
+    });
+  });
+
+  // Statistik klik
+  const statItems = document.querySelectorAll('.stat-item');
+  statItems.forEach(stat => {
+    stat.style.cursor = 'pointer';
+    stat.addEventListener('click', () => {
+      const number = stat.querySelector('.stat-number')?.innerText || '';
+      const label = stat.querySelector('div:last-child')?.innerText || '';
+      if (label.includes('Desainer')) showMessage(`👘 Lebih dari ${number} desainer akan memeriahkan runway NEONWAVE FASHION!`);
+      else if (label.includes('Runway')) showMessage(`🏟️ ${number} runway utama dengan konsep futuristik & immersive.`);
+      else if (label.includes('Pengunjung')) showMessage(`🔥 ${number} pengunjung dari berbagai kota, bergabunglah dengan gelombang gaya!`);
+      else showMessage(`✨ NEONWAVE FASHION: statistik keren: ${number} ${label}`);
+    });
+  });
+
+  // Feature card klik
+  const featureCards = document.querySelectorAll('.feature-card');
+  featureCards.forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      const title = card.querySelector('h3')?.innerText || '';
+      showMessage(`💡 ${title}\nNEONWAVE FASHION menghadirkan pengalaman fashion week yang segar, putih bersih, dan soft blue. Lebih dari sekadar runway!`);
+    });
+  });
+
+  // NAVBAR SMOOTH SCROLL (termasuk Beranda)
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-target');
+      if (targetId === 'beranda') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showMessage('🏠 Selamat datang di Beranda NEONWAVE FASHION WEEK!');
+      } else if (targetId) {
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
